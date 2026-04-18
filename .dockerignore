@@ -1,0 +1,23 @@
+# Fichiers de configuration et dossiers temporaires
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+# Ignorer la base de données SQLite locale pour que le conteneur l'initialise lui-même
+*.db
+*.sqlite3
+
+# Ignorer le notebook et plans d'origine
+analyse_inflation_bf.ipynb
+generate_notebook.py
+*.md
+
+# Ignorer le cache Streamlit
+.streamlit/
