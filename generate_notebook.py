@@ -251,6 +251,6 @@ plt.tight_layout()
 plt.show()"""
 notebook['cells'].append(create_code_cell(ml2_code))
 
-with open('c:/Users/ASUS/Desktop/NEIMA/analyse_inflation_bf.ipynb', 'w', encoding='utf-8') as f:
+with open('analyse_inflation_bf.ipynb', 'w', encoding='utf-8') as f:
     json.dump(notebook, f, indent=2, ensure_ascii=False)
 print("Notebook JSON généré avec succès!")

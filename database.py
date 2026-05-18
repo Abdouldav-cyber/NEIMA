@@ -55,7 +55,7 @@ def generate_historical_data(conn):
         produit_nom = prod_info['nom']
         
         for i in range(500, 0, -1):
-            date_record = datetime.date.today() - datetime.timedelta(days=i)
+            date_record = datetime.datetime.now() - datetime.timedelta(days=i)
             # Ajout d'une tendance inflationniste mathématique + bruit aléatoire
             tendance += np.random.normal(0.5, 2.0)
             prix_simule = base_price + tendance + np.random.normal(0, 150)

@@ -16,10 +16,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-import importlib
-importlib.reload(database)
-importlib.reload(scraper)
-importlib.reload(machine_learning)
+# Modules internes importés plus haut
 
 # ==================== DAEMON (SCRAPING CONTINU) ====================
 @st.cache_resource
@@ -47,71 +44,7 @@ def start_background_scraper():
 # Lancement du Daemon au démarrage du serveur
 start_background_scraper()
 
-# ==================== CSS PREMIUM (THEME SOC SOMBRE) ====================
-st.markdown("""
-<style>
-    /* Arrière plan général global de l'application */
-    .stApp {
-        background-color: #0E1117;
-    }
-    /* Style pour les métriques de base de Streamlit */
-    div[data-testid="stMetricValue"] {
-        font-size: 2.2rem;
-        color: #FFD700; /* Jaune InnovX/Or */
-        font-weight: 800;
-    }
-    /* Cartes stylisées personnalisées (Glassmorphism SOC) */
-    .metric-card {
-        background: linear-gradient(145deg, #1A1C23, #15171C);
-        border-radius: 12px;
-        padding: 20px;
-        border-left: 5px solid #FFD700;
-        box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
-        transition: transform 0.2s ease-in-out;
-    }
-    .metric-card:hover {
-        transform: translateY(-5px);
-    }
-    .metric-title {
-        color: #A0AEC0;
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-bottom: 10px;
-    }
-    .metric-value {
-        color: #FFFFFF;
-        font-size: 2rem;
-        font-weight: bold;
-    }
-    .metric-delta {
-        color: #48BB78;
-        font-size: 1rem;
-        font-weight: bold;
-        margin-top: 5px;
-    }
-    /* Amélioration des DataFrames */
-    .stDataFrame {
-        border-radius: 10px;
-        overflow: hidden;
-    }
-    /* Amélioration du bouton d'action */
-    button[data-testid="baseButton-primary"] {
-        background-color: #FFD700;
-        color: #000000;
-        border-radius: 8px;
-        border: none;
-        font-weight: bold;
-        transition: all 0.3s ease;
-    }
-    button[data-testid="baseButton-primary"]:hover {
-        background-color: #F6E05E;
-        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-    }
-    hr {
-        border-color: #2D3748;
-    }
-</style>
-""", unsafe_allow_html=True)
+# CSS was removed because it is now managed via .streamlit/config.toml
 
 # Fonction de chargement de la base (Mise en cache pour la rapidité web)
 @st.cache_data(ttl=60)
@@ -236,9 +169,10 @@ elif page == "2. Web Scraping Temps Réel":
     st.markdown("### 📊 Historique d'Interception en direct")
     st.dataframe(df_live.tail(5).sort_index(ascending=False), use_container_width=True)
     
-    # Le code ci-dessous force la page Streamlit à s'actualiser visuellement toutes les 5 secondes
-    # pour que l'utilisateur voie la DB grandir en direct sans toucher sa souris !
-    time.sleep(5)
+    # Le code ci-dessous force la page Streamlit à s'actualiser
+    # Un petit bouton manuel est aussi ajouté pour éviter de bloquer le thread complet
+    st.button("🔄 Rafraîchir maintenant")
+    time.sleep(3)
     st.rerun()
     
 # ==================== PAGE 3 : ANOMALIES (ISOLATION FOREST) ====================

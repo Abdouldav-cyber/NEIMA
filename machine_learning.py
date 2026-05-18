@@ -13,6 +13,8 @@ def run_anomaly_detection(df, produit_nom="Denrée"):
     Applique l'Isolation Forest sur l'historique des prix.
     Retourne la figure Matplotlib et le DataFrame marqué des anomalies.
     """
+    # Copie pour ne pas modifier l'objet en cache de Streamlit
+    df = df.copy()
     X = df[['prix_fcfa']].values
 
     iso_forest = IsolationForest(contamination=0.05, random_state=42)
