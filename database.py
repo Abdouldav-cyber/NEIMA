@@ -64,7 +64,8 @@ def generate_historical_data(conn):
             if np.random.random() < 0.03: 
                 prix_simule += np.random.randint(1500, 3000)
                 
-            en_stock = 1 if np.random.random() > 0.05 else 0 # 5% de rupture de stock réseau
+            # Génération d'une vraie quantité en stock (ex: 50, 100 articles)
+            en_stock = int(np.random.randint(10, 500)) if np.random.random() > 0.15 else 0 # 15% de rupture de stock réseau
             delai_reponse = int(np.random.normal(500, 100))
             
             # Formule d'insertion classique

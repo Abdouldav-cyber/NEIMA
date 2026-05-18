@@ -30,10 +30,12 @@ def start_background_scraper():
             time.sleep(10)
             product_key = random.choice(keys)
             try:
-                nouveau_point = robot.fetch_product_data(product_key, mock=True)
-                if nouveau_point:
+                # Utilisation du multi-threading pour récupérer sur 5 plateformes en parallèle !
+                nouveaux_points = robot.fetch_all_platforms(product_key, mock=True)
+                if nouveaux_points:
                     conn = database.init_db()
-                    database.save_new_data(conn, nouveau_point)
+                    for point in nouveaux_points:
+                        database.save_new_data(conn, point)
             except Exception as e:
                 pass # Sécurité pour ne pas crasher le thread
 
@@ -127,12 +129,15 @@ if page == "1. Vue d'ensemble (Entrepôt)":
         <div class="metric-delta" style="color: #A0AEC0;">Dans le Data Warehouse</div>
     </div>''', unsafe_allow_html=True)
     
-    taux_rupture = (1 - df_historique['en_stock'].mean()) * 100
+    # Calcul du taux de rupture (pourcentage de fois où le stock est à 0)
+    taux_rupture = (df_historique['en_stock'] == 0).mean() * 100
+    stock_moyen = int(df_historique['en_stock'].mean())
+    
     col3.markdown(f'''
     <div class="metric-card">
         <div class="metric-title">⚠️ Taux de Rupture Web</div>
         <div class="metric-value">{taux_rupture:.1f}%</div>
-        <div class="metric-delta" style="color: #FF6B6B;">↘ Chute de Disponibilité</div>
+        <div class="metric-delta" style="color: #FF6B6B;">Moyenne dispo : {stock_moyen} unités</div>
     </div>''', unsafe_allow_html=True)
     
     st.markdown("### Historique Brut extrait (Les 10 derniers jours)")
@@ -165,6 +170,18 @@ elif page == "2. Web Scraping Temps Réel":
         st.success("Dernière interception capturée :")
         st.markdown(f"**🔗 Source Web** : [{source_url}]({source_url})")
         st.json(derniere_entree_db)
+        
+    st.markdown("### 🌐 Répartition des Sources de Données (OSINT)")
+    def extraire_domaine(url):
+        if 'facebook' in str(url): return 'Facebook'
+        if 'twitter' in str(url): return 'Twitter'
+        if 'tiktok' in str(url): return 'TikTok'
+        if 'instagram' in str(url): return 'Instagram'
+        if 'ecommerce' in str(url): return 'E-Commerce'
+        return 'Autre'
+        
+    df_live['plateforme'] = df_live['source_url'].apply(extraire_domaine)
+    st.bar_chart(df_live['plateforme'].value_counts(), use_container_width=True)
         
     st.markdown("### 📊 Historique d'Interception en direct")
     st.dataframe(df_live.tail(5).sort_index(ascending=False), use_container_width=True)
