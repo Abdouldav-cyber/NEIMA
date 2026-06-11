@@ -46,7 +46,66 @@ def start_background_scraper():
 # Lancement du Daemon au démarrage du serveur
 start_background_scraper()
 
-# CSS was removed because it is now managed via .streamlit/config.toml
+# Style Premium et Moderne pour le Dashboard injecté dans l'application
+st.markdown("""
+<style>
+    .metric-card {
+        background: #1A202C;
+        border: 1px solid #2D3748;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+    .metric-card:hover {
+        transform: translateY(-5px);
+        border-color: #FFD700;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+    .metric-title {
+        color: #A0AEC0;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+    }
+    .metric-value {
+        color: #FFFFFF;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    .metric-delta {
+        font-size: 14px;
+        font-weight: 500;
+        color: #48BB78;
+    }
+    div[data-testid="stSidebar"] {
+        background-color: #1A202C;
+        border-right: 1px solid #2D3748;
+    }
+    div[data-testid="stSidebar"] .sidebar-content {
+        background-color: #1A202C;
+    }
+    .stButton>button {
+        background-color: #FFD700;
+        color: #0E1117;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    .stButton>button:hover {
+        background-color: #FFDF33;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+    hr {
+        border-color: #2D3748;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 # Fonction de chargement de la base (Mise en cache pour la rapidité web)
 @st.cache_data(ttl=60)
